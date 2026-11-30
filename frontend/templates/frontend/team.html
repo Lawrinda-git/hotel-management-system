@@ -1,0 +1,183 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}StayHub | Our Team{% endblock %}
+{% block body_class %}bg-background text-on-surface{% endblock %}
+{% block content %}
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm">
+    <div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-screen-xl mx-auto">
+        <div class="flex items-center gap-3">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold tracking-tight">StayHub</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            {% if user.is_authenticated %}
+            <a href="{% url 'logout' %}" class="material-symbols-outlined text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95" aria-label="Log out">logout</a>
+            {% else %}
+            <a href="{% url 'signin' %}" class="font-label-md text-label-md text-primary font-semibold">Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+<main class="pt-24 pb-20 px-margin-mobile max-w-screen-xl mx-auto">
+    <section class="text-center mb-16">
+        <h2 class="font-headline-xl text-headline-xl text-primary tracking-tight mb-4">Meet the StayHub Development Team</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">The designers, engineers, and product leaders who build and support the StayHub experience.</p>
+    </section>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+
+        <!-- Team member: Lawrinda Kwaah Obo (Project Leader) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-primary-container/20 to-secondary-container/30 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-primary/30" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/lawrinda.jpg' %}" alt="Lawrinda Kwaah Obo" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Lawrinda Kwaah Obo</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Project Leader</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Project lead coordinating development and delivery for the StayHub application.</p>
+            </div>
+        </div>
+
+        <!-- Ezeoke, Stephanie Chinazom (Requirements & Research Officer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-secondary-container/30 to-primary-container/40 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-secondary/30" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/stephanie.jpg' %}" alt="Ezeoke Stephanie" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Ezeoke, Stephanie Chinazom</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Requirements & Research Officer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Leads requirements gathering and research to shape product direction.</p>
+            </div>
+        </div>
+
+        <!-- Bosomtwi Akosua Serwaa Maame (UI Designer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-primary-container/20 to-tertiary-container/30 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-tertiary/30" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/bosomtwi.jpg' %}" alt="Bosomtwi Akosua" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Bosomtwi Akosua Serwaa Maame</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">UI Designer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Designs intuitive interfaces and visual assets for the StayHub user experience.</p>
+            </div>
+        </div>
+
+        <!-- Kwarteng Caleb Owusu (Frontend Developer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-secondary-container/30 to-primary-container/20 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-primary-container/40" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/caleb.jpg' %}" alt="Kwarteng Caleb" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Kwarteng Caleb Owusu</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Frontend Developer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Implements responsive UI components and integrates frontend features.</p>
+            </div>
+        </div>
+
+        <!-- Modilim Chinemelum Jude (Frontend Developer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-tertiary-container/20 to-secondary-container/30 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-secondary-container/60" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/jude.jpg' %}" alt="Modilim Chinemelum" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Modilim Chinemelum Jude</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Frontend Developer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Builds client-facing features and collaborates on UX implementation.</p>
+            </div>
+        </div>
+
+        <!-- Ntow Emmanuel Akyea (Backend Developer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-primary-container/30 to-secondary-container/30 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-primary/30" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/ntow.jpg' %}" alt="Ntow Emmanuel" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Ntow Emmanuel Akyea</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Backend Developer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Develops APIs and server-side logic powering StayHub services.</p>
+            </div>
+        </div>
+
+        <!-- Michelle Grace Kyei (Backend Developer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-primary-container/20 to-tertiary-container/30 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-tertiary/30" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/michelle.jpg' %}" alt="Michelle Grace" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Michelle Grace Kyei</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Backend Developer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Works on core backend features, integrations, and reliability.</p>
+            </div>
+        </div>
+
+        <!-- Calvin Deladem Yao Herchel (Database Developer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-secondary-container/30 to-primary-container/40 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-secondary/30" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/calvin.jpg' %}" alt="Calvin Deladem" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Calvin Deladem Yao Herchel</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Database Developer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Designs and maintains the database schemas and data integrity.</p>
+            </div>
+        </div>
+
+        <!-- Isobel Naa Norkor Noye (Tester) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-primary-container/30 to-secondary-container/40 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-primary/30" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/isobel.jpg' %}" alt="Isobel Naa Norkor" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Isobel Naa Norkor Noye</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Tester</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Ensures quality through testing and validation of product features.</p>
+            </div>
+        </div>
+
+        <!-- Obeng Emmanuella Yaa Agyapomaa (Documentation & Presentation Officer) -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border border-outline-variant/10 hover:shadow-xl transition-all group">
+            <div class="relative aspect-square bg-gradient-to-br from-tertiary-container/20 to-secondary-container/30 overflow-hidden">
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-7xl text-secondary-container/60" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+                </div>
+                <img src="{% static 'frontend/team/emmanuella.jpg' %}" alt="Obeng Emmanuella" class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'" />
+            </div>
+            <div class="p-6 text-center">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-1">Obeng Emmanuella Yaa Agyapomaa</h3>
+                <p class="font-label-sm text-label-sm text-primary font-semibold mb-3 uppercase tracking-wide">Documentation & Presentation Officer</p>
+                <p class="text-sm text-on-surface-variant leading-relaxed">Prepares documentation and presentation materials for the project.</p>
+            </div>
+        </div>
+    </div>
+    <section class="text-center bg-surface-container-low rounded-3xl p-12 shadow-sm border border-outline-variant/10">
+        <h3 class="font-headline-lg text-headline-lg text-primary mb-4">Join Our Team</h3>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg mx-auto mb-6">We're always looking for talented individuals who share our passion for hospitality excellence.</p>
+        <a href="mailto:team@stayhub.com" class="inline-block bg-primary text-white px-8 py-4 rounded-full font-label-md text-label-md hover:opacity-90 transition-all shadow-lg active:scale-95">Contact the Team</a>
+    </section>
+</main>
+{% endblock %}

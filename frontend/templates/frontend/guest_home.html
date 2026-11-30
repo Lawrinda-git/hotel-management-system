@@ -1,0 +1,288 @@
+{% extends "frontend/base.html" %}
+{% load static %}
+{% block title %}StayHub | Luxury Stays in Ghana{% endblock %}
+{% block body_class %}bg-background text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed pb-16{% endblock %}
+{% block content %}
+<!-- ===== HEADER ===== -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md transition-shadow duration-300">
+    <div class="flex items-center justify-between px-margin-mobile h-16 w-full max-w-container-max mx-auto">
+        <div class="flex items-center gap-3">
+            {% if user.is_authenticated %}
+            <a href="{% url 'profile' %}" class="avatar avatar-initials ring-2 ring-primary-container active:scale-95 transition-transform shrink-0">
+                {% if request.user.profile_picture %}
+                <img class="w-full h-full object-cover rounded-full" src="{{ request.user.profile_picture.url }}" alt="Profile">
+                {% else %}
+                <span>{{ request.user.first_name|default:request.user.username|first|upper }}</span>
+                {% endif %}
+            </a>
+            <div class="flex flex-col leading-tight">
+                <span class="text-label-sm font-label-sm text-on-surface-variant">Welcome back,</span>
+                <span class="text-body-md font-body-md font-bold text-primary">{{ display_name }}</span>
+            </div>
+            {% else %}
+            <a href="{% url 'guest_home' %}" class="flex items-center gap-2">
+                <div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center shadow-md">
+                    <span class="material-symbols-outlined text-white text-xl">hotel</span>
+                </div>
+                <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary font-bold tracking-tight">StayHub</h1>
+            </a>
+            {% endif %}
+        </div>
+
+        <div class="flex items-center gap-2">
+            {% if user.is_authenticated %}
+            <a href="{% url 'guest_home' %}" class="btn btn-ghost btn-sm" aria-label="StayHub Home">
+                <span class="material-symbols-outlined text-lg">hotel</span>
+                <span class="hidden sm:inline font-semibold">StayHub</span>
+            </a>
+            <a href="{% url 'logout' %}" class="btn btn-icon btn-ghost" aria-label="Log out">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+            {% else %}
+            <a href="{% url 'signin' %}" class="btn btn-primary btn-sm">
+                <span>Sign In</span>
+                <span class="material-symbols-outlined text-lg">arrow_forward</span>
+            </a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="pt-20 pb-8 px-margin-mobile max-w-container-max mx-auto">
+    <!-- Hero Search Section -->
+    <section class="mb-8 pt-4">
+        <div class="mb-5">
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold md:text-headline-lg md:text-headline-lg">
+                {% if user.is_authenticated %}Find your next escape{% else %}Discover luxury stays in Ghana{% endif %}
+            </h2>
+            <p class="text-body-md font-body-md text-on-surface-variant mt-1">Handpicked hotels for an unforgettable experience</p>
+        </div>
+        <div class="search-bar relative">
+            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none">search</span>
+            <input id="search-input" class="input w-full pl-12 pr-36 py-4 !rounded-2xl" placeholder="Search by hotel, location, or destination..." type="text" aria-label="Search hotels">
+            <button id="search-button" class="btn btn-primary absolute inset-y-2 right-2">
+                <span>Search</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="mb-10">
+        <div class="flex justify-between items-center mb-5">
+            <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Categories</h2>
+            <div class="dropdown">
+                <button class="btn btn-ghost btn-sm" data-dropdown-toggle="categories-menu">
+                    <span>View all</span>
+                    <span class="material-symbols-outlined text-lg">expand_more</span>
+                </button>
+                <div class="dropdown-menu" id="categories-menu">
+                    <a class="dropdown-item" href="{% url 'explore_stays' %}?category=RESORT">
+                        <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL'1;">pool</span> Resorts
+                    </a>
+                    <a class="dropdown-item" href="{% url 'explore_stays' %}?category=VILLA">
+                        <span class="material-symbols-outlined text-primary">villa</span> Villas
+                    </a>
+                    <a class="dropdown-item" href="{% url 'explore_stays' %}?category=HOTEL">
+                        <span class="material-symbols-outlined text-primary">apartment</span> Hotels
+                    </a>
+                    <a class="dropdown-item" href="{% url 'explore_stays' %}?category=CABIN">
+                        <span class="material-symbols-outlined text-primary">cabin</span> Cabins
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="grid grid-cols-4 gap-4">
+            <a href="{% url 'explore_stays' %}?category=RESORT" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-primary text-on-primary flex items-center justify-center shadow-md group-hover:shadow-lg group-active:scale-90 transition-all">
+                    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">pool</span>
+                </div>
+                <span class="text-label-sm font-label-sm font-semibold text-center text-on-surface">Resorts</span>
+            </a>
+            <a href="{% url 'explore_stays' %}?category=VILLA" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high text-on-surface-variant flex items-center justify-center shadow-sm group-hover:bg-primary-container group-hover:text-white group-hover:shadow-md group-active:scale-90 transition-all">
+                    <span class="material-symbols-outlined text-[28px]">villa</span>
+                </div>
+                <span class="text-label-sm font-label-sm text-center text-on-surface">Villas</span>
+            </a>
+            <a href="{% url 'explore_stays' %}?category=HOTEL" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high text-on-surface-variant flex items-center justify-center shadow-sm group-hover:bg-primary-container group-hover:text-white group-hover:shadow-md group-active:scale-90 transition-all">
+                    <span class="material-symbols-outlined text-[28px]">apartment</span>
+                </div>
+                <span class="text-label-sm font-label-sm text-center text-on-surface">Hotels</span>
+            </a>
+            <a href="{% url 'explore_stays' %}?category=CABIN" class="flex flex-col items-center gap-2 group">
+                <div class="w-16 h-16 rounded-2xl bg-surface-container-high text-on-surface-variant flex items-center justify-center shadow-sm group-hover:bg-primary-container group-hover:text-white group-hover:shadow-md group-active:scale-90 transition-all">
+                    <span class="material-symbols-outlined text-[28px]">cabin</span>
+                </div>
+                <span class="text-label-sm font-label-sm text-center text-on-surface">Cabins</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Featured Escapes Section -->
+    <section class="mb-10">
+        <div class="flex justify-between items-end mb-5">
+            <div>
+                <h2 class="font-headline-md text-headline-md text-on-surface font-bold">Featured Escapes</h2>
+                <p class="text-body-md font-body-md text-on-surface-variant mt-0.5">Curated selections for your perfect getaway</p>
+            </div>
+            <a href="{% url 'explore_stays' %}" class="btn btn-icon btn-ghost" aria-label="Filter and sort">
+                <span class="material-symbols-outlined">tune</span>
+            </a>
+        </div>
+
+        <div class="space-y-5">
+            <!-- Hero Featured Card - La Palm Royal Beach Hotel (ID: 1) -->
+            <a href="{% url 'hotel_details' %}?hotel=1" class="block relative h-[400px] rounded-2xl overflow-hidden shadow-xl active:scale-[0.98] transition-all duration-300 group cursor-pointer">
+                <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('{% static 'frontend/img/008833018260f8f9343a80c63b5be476.jpg' %}')"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/30 to-transparent"></div>
+
+                <!-- Badge -->
+                <div class="card-glass absolute top-4 left-4 px-3 py-1.5 rounded-full flex items-center gap-1.5 border border-white/20 shadow-sm">
+                    <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">stars</span>
+                    <span class="text-label-sm font-label-sm text-on-secondary-fixed-variant tracking-wider uppercase font-semibold">Platinum Collection</span>
+                </div>
+
+                <!-- Favorite Button -->
+                <button class="favorite-btn absolute top-4 right-4 w-10 h-10 rounded-full card-glass flex items-center justify-center text-on-surface hover:bg-white/80 active:scale-90 transition-all shadow-sm" aria-label="Add to favorites">
+                    <span class="material-symbols-outlined">favorite</span>
+                </button>
+
+                <!-- Card Content -->
+                <div class="absolute bottom-0 left-0 p-6 w-full">
+                    <div class="flex items-center gap-1 text-secondary-fixed mb-2">
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+                        <span class="text-label-sm font-label-sm ml-1.5 text-white/80">5.0</span>
+                        <span class="text-label-sm font-label-sm text-white/60">(2.4k reviews)</span>
+                    </div>
+                    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-white font-bold mb-1">La Palm Royal Beach Hotel</h3>
+                    <div class="flex items-center gap-1.5 text-white/70 mb-4">
+                        <span class="material-symbols-outlined text-base">location_on</span>
+                        <span class="text-body-md font-body-md">Liberation Road, Accra</span>
+                    </div>
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <span class="btn btn-secondary inline-flex items-center gap-2 shadow-lg">
+                            <span>Book Now</span>
+                            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+                        </span>
+                        <span class="text-headline-md font-headline-md text-white font-bold">GH₵250</span>
+                        <span class="text-body-md font-body-md text-white/60">/night</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Secondary Cards Grid -->
+            <div class="grid grid-cols-2 gap-3">
+                <a href="{% url 'hotel_details' %}?hotel=2" class="flex flex-col gap-2 group active:scale-[0.97] transition-all">
+                    <div class="relative h-44 rounded-2xl overflow-hidden shadow-md">
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('{% static 'frontend/img/444178f5be487edacbe9534e2c02eb51.jpg' %}')"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <button class="favorite-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full card-glass flex items-center justify-center text-on-surface active:scale-90 transition-all" aria-label="Add to favorites">
+                            <span class="material-symbols-outlined text-sm">favorite</span>
+                        </button>
+                        <div class="absolute bottom-2.5 left-3 flex items-center gap-1 text-white">
+                            <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-label-sm font-label-sm font-semibold">4.9</span>
+                        </div>
+                    </div>
+                    <div class="px-0.5">
+                        <div class="flex items-center justify-between mb-0.5">
+                            <span class="text-label-md font-label-md text-on-surface font-semibold line-clamp-1">Kempinski Hotel Gold Coast City</span>
+                        </div>
+                        <span class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">location_on</span>
+                            Gamel Abdul Nasser Avenue, Accra
+                        </span>
+                    </div>
+                </a>
+                <a href="{% url 'hotel_details' %}?hotel=3" class="flex flex-col gap-2 group active:scale-[0.97] transition-all">
+                    <div class="relative h-44 rounded-2xl overflow-hidden shadow-md">
+                        <div class="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" style="background-image: url('{% static 'frontend/img/acb50fa45400182975c5ad13e56831a3.jpg' %}')"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
+                        <button class="favorite-btn absolute top-2.5 right-2.5 w-8 h-8 rounded-full card-glass flex items-center justify-center text-on-surface active:scale-90 transition-all" aria-label="Add to favorites">
+                            <span class="material-symbols-outlined text-sm">favorite</span>
+                        </button>
+                        <div class="absolute bottom-2.5 left-3 flex items-center gap-1 text-white">
+                            <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">star</span>
+                            <span class="text-label-sm font-label-sm font-semibold">4.8</span>
+                        </div>
+                    </div>
+                    <div class="px-0.5">
+                        <div class="flex items-center justify-between mb-0.5">
+                            <span class="text-label-md font-label-md text-on-surface font-semibold line-clamp-1">Royal Senchi Resort</span>
+                        </div>
+                        <span class="text-label-sm font-label-sm text-on-surface-variant flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">location_on</span>
+                            Senchi, Eastern Region
+                        </span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Member Perk Banner -->
+    <section class="mb-10">
+        <div class="card relative bg-gradient-to-br from-primary-container/10 via-primary-container/5 to-secondary-container/10 p-6 rounded-2xl border border-primary-container/20 overflow-hidden">
+            <div class="absolute -top-6 -right-6 w-24 h-24 bg-secondary-container/20 rounded-full blur-xl"></div>
+            <div class="absolute -bottom-4 -left-4 w-16 h-16 bg-primary-container/10 rounded-full blur-lg"></div>
+
+            <div class="flex items-center gap-4 relative z-10">
+                <div class="w-16 h-16 bg-gradient-to-br from-secondary-container to-secondary-fixed rounded-xl flex items-center justify-center shrink-0 shadow-md">
+                    <span class="material-symbols-outlined text-on-secondary-container text-3xl" style="font-variation-settings: 'FILL' 1;">loyalty</span>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <h3 class="badge badge-secondary mb-1">Member Perk</h3>
+                    <p class="text-body-md font-body-md text-on-surface font-semibold">
+                        {% if display_name %}{{ display_name }}, {% endif %}explore member offers tailored for your next stay in Ghana.
+                    </p>
+                </div>
+                <a href="{% url 'explore_stays' %}" class="btn btn-icon btn-ghost" aria-label="View member offers">
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ===== BOTTOM NAVIGATION ===== -->
+{% include "frontend/components/_guest_nav.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(function() {
+    // Search functionality
+    var searchInput = document.getElementById('search-input');
+    var searchButton = document.getElementById('search-button');
+    function doSearch() {
+        var v = searchInput.value.trim();
+        if (v) window.location.href = '{% url 'explore_stays' %}?q=' + encodeURIComponent(v);
+    }
+    if (searchButton) searchButton.addEventListener('click', doSearch);
+    if (searchInput) searchInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') doSearch(); });
+
+    // Favorite buttons toast
+    document.querySelectorAll('.favorite-btn').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            if (window.StayHub) {
+                window.StayHub.Toast.info('Added to favorites');
+            } else {
+                var toast = document.getElementById('app-toast');
+                if (toast) {
+                    toast.textContent = 'Added to favorites';
+                    toast.classList.remove('hidden');
+                    setTimeout(function() { toast.classList.add('hidden'); }, 3200);
+                }
+            }
+        });
+    });
+})();
+</script>
+{% endblock %}

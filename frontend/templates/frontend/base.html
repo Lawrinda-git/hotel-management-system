@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+{% load static %}
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StayHub — book luxury hotels, resorts, villas and cabins across Ghana. Role-based hotel management for staff.">
+<meta name="theme-color" content="#00288e">
+<title>{% block title %}StayHub | Luxury Stays{% endblock %}</title>
+
+<!-- Favicon (inline SVG, no extra request) -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2300288e'/%3E%3Cpath d='M5 17h14v-1.5H5V17zm0-6.5v3h14v-3c0-1.38-1.12-2.5-2.5-2.5H13V14h-2V7.5H7.5C6.12 7.5 5 8.62 5 10.5z' fill='%23fed65b'/%3E%3C/svg%3E">
+
+<!-- Tailwind CSS (local, offline-ready) -->
+<script src="{% static 'frontend/js/tailwindcss.js' %}"></script>
+
+<!-- Google Fonts (local, offline-ready) -->
+<link rel="stylesheet" href="{% static 'frontend/css/hanken-grotesk.css' %}">
+<link rel="stylesheet" href="{% static 'frontend/css/noto-serif.css' %}">
+
+<!-- Material Symbols (local, offline-ready) -->
+<link rel="stylesheet" href="{% static 'frontend/css/material-symbols.css' %}">
+
+<!-- Design System CSS -->
+<link rel="stylesheet" href="{% static 'frontend/css/base.css' %}">
+<link rel="stylesheet" href="{% static 'frontend/css/components.css' %}">
+
+{% block extra_style %}{% endblock %}
+
+{% block extra_head %}{% endblock %}
+
+{% block tailwind_config %}
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "inverse-on-surface": "#eff1f3",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-container": "#eceef0",
+                    "on-surface-variant": "#444653",
+                    "on-primary-container": "#a8b8ff",
+                    "tertiary": "#611e00",
+                    "on-primary-fixed": "#001453",
+                    "surface-container-highest": "#e0e3e5",
+                    "primary-fixed-dim": "#b8c4ff",
+                    "on-tertiary": "#ffffff",
+                    "surface-variant": "#e0e3e5",
+                    "surface-dim": "#d8dadc",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c4c5d5",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#380d00",
+                    "on-background": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#b8c4ff",
+                    "tertiary-fixed-dim": "#ffb59a",
+                    "on-secondary-fixed-variant": "#574500",
+                    "tertiary-container": "#872d00",
+                    "secondary-fixed-dim": "#e9c349",
+                    "on-surface": "#191c1e",
+                    "on-primary-fixed-variant": "#173bab",
+                    "on-error": "#ffffff",
+                    "secondary-fixed": "#ffe088",
+                    "secondary": "#735c00",
+                    "surface-container-low": "#f2f4f6",
+                    "tertiary-fixed": "#ffdbce",
+                    "primary-container": "#1e40af",
+                    "surface": "#f7f9fb",
+                    "inverse-surface": "#2d3133",
+                    "primary": "#00288e",
+                    "on-secondary-container": "#745c00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-fixed": "#241a00",
+                    "surface-tint": "#3755c3",
+                    "surface-bright": "#f7f9fb",
+                    "outline": "#757684",
+                    "on-tertiary-container": "#ffa583",
+                    "error-container": "#ffdad6",
+                    "background": "#f7f9fb",
+                    "primary-fixed": "#dde1ff",
+                    "secondary-container": "#fed65b",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#802a00"
+                },
+                "borderRadius": {
+                    "DEFAULT": "8px",
+                    "lg": "12px",
+                    "xl": "16px",
+                    "full": "9999px"
+                },
+                "spacing": {
+                    "margin-desktop": "40px",
+                    "container-max": "1440px",
+                    "unit": "8px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px"
+                },
+                "fontFamily": {
+                    "body-lg": ["Hanken Grotesk"],
+                    "label-sm": ["Hanken Grotesk"],
+                    "label-md": ["Hanken Grotesk"],
+                    "headline-lg": ["Noto Serif"],
+                    "body-md": ["Hanken Grotesk"],
+                    "headline-xl": ["Noto Serif"],
+                    "headline-md": ["Noto Serif"],
+                    "headline-lg-mobile": ["Noto Serif"]
+                },
+                "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-xl": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}]
+                }
+            }
+        }
+    }
+</script>
+{% endblock %}
+</head>
+<body class="bg-surface font-body-md text-on-surface antialiased {% block body_class %}{% endblock %}">
+
+{% block content %}{% endblock %}
+
+<!-- Toast container (used by main.js) -->
+<div id="app-toast" class="fixed bottom-6 left-1/2 z-[100] hidden max-w-sm -translate-x-1/2 rounded-xl bg-on-surface px-5 py-3 text-center text-sm font-medium text-surface shadow-2xl" role="status" aria-live="polite"></div>
+
+<!-- Design System JS -->
+<script src="{% static 'frontend/js/main.js' %}"></script>
+
+<!-- Add an accessible visibility toggle to every password field, including
+     fields rendered by Django forms and newly added templates. -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('input[type="password"]').forEach(function (input, index) {
+        const parent = input.parentElement;
+        if (!parent) return;
+        if (parent.querySelector('button[data-password-toggle], button[onclick*="toggle"], button')) return;
+        const wrapper = document.createElement('span');
+        wrapper.className = 'relative block';
+        parent.insertBefore(wrapper, input);
+        wrapper.appendChild(input);
+        input.classList.add('pr-12');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'absolute right-3 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors';
+        button.setAttribute('aria-label', 'Show password');
+        button.dataset.passwordToggle = 'true';
+        button.innerHTML = '<span class="material-symbols-outlined text-xl">visibility</span>';
+        button.addEventListener('click', function () {
+            const visible = input.type === 'text';
+            input.type = visible ? 'password' : 'text';
+            button.setAttribute('aria-label', visible ? 'Show password' : 'Hide password');
+            button.querySelector('span').textContent = visible ? 'visibility' : 'visibility_off';
+        });
+        wrapper.appendChild(button);
+    });
+});
+</script>
+
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>
