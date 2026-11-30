@@ -116,7 +116,7 @@ project/
 ### 1. Clone & set up the environment
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/Lawrinda-git/hotel-management-system.git
 cd project
 
 # Create and activate a virtual environment
